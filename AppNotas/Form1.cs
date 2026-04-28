@@ -4,6 +4,8 @@ namespace AppNotas
     {
         List<Alumno> alumnos = new List<Alumno>();
         int contador = 0;
+        private string rutaEscribir = "c://";
+
         public Form1()
         {
             InitializeComponent();
@@ -78,7 +80,7 @@ namespace AppNotas
 
                 foreach (Alumno a in alumnos)
                 {
-                    if(a.Id == seleccionado)
+                    if (a.Id == seleccionado)
                     {
                         a.LastName = lastNameTB.Text;
                         a.Name = nameTB.Text;
@@ -99,7 +101,25 @@ namespace AppNotas
 
         private void deleteBTN_Click(object sender, EventArgs e)
         {
+            if (validarDatos())
+            {
+                int seleccionado = extraerSeleccionado();
 
+                foreach (Alumno a in alumnos)
+                {
+                    if (a.Id == seleccionado)
+                    {
+                        alumnos.Remove(a);
+                        break;
+                    }
+                }
+                limpiarCampos();
+                pasarLista(alumnos);
+            }
+            else
+            {
+                MessageBox.Show("Debe completar los campos de nombre y apellido");
+            }
         }
 
         private void lbAlumnos_SelectedIndexChanged(object sender, EventArgs e)
@@ -122,13 +142,76 @@ namespace AppNotas
         private int extraerSeleccionado()
         {
             int seleccionado;
-            if(lbAlumnos.SelectedIndex!= -1){
+            if (lbAlumnos.SelectedIndex != -1)
+            {
                 String[] trozos = lbAlumnos.SelectedItem.ToString().Split('-');
 
                 seleccionado = int.Parse(trozos[0]);
             }
             else { seleccionado = -1; }
             return seleccionado;
+        }
+
+        private void save_Click(object sender, EventArgs e)
+        {
+            if(saveFileDialog1.ShowDialog()== DialogResult.OK)
+            {
+                rutaEscribir = saveFileDialog1.FileName;
+                fileRutaTB.Text = rutaEscribir;
+                escribirAlumno();
+            }
+        }
+
+        private void escribirAlumno()
+        {
+            if (rutaEscribir != null) 
+            {
+                StreamWriter salida = File.CreateText(rutaEscribir);
+                foreach(Alumno a in alumnos)
+                {
+                    salida.WriteLine(a.Id + ";" + a.Name + ";" + a.LastName + ";" + a.Nota1
+                    + ";" + a.Nota2 + ";" + a.Nota3);
+
+                }
+                salida.Close();
+            }   
+        }
+
+        private void Open_Click(object sender, EventArgs e)
+        {
+            if(openFileDialog1.ShowDialog()== DialogResult.OK)
+            {
+                rutaEscribir = openFileDialog1.FileName;
+                fileRutaTB.Text = rutaEscribir;
+                cargarLista();
+                rellenarDatos();
+            }
+        }
+
+        private void rellenarDatos()
+        {
+            lbAlumnos.Items.Clear();
+            foreach(Alumno a in alumnos)
+            {
+                lbAlumnos.Items.Add(a.Name + "-" + a.LastName + " " + a.Nota1 + " " + a.Nota2 + " " + +a.Nota3 + " Nota Final" +  a.Notafinal);
+            }
+        }
+
+        private void cargarLista()
+        {
+            alumnos.Clear();
+            StreamReader entrada = File.OpenText(rutaEscribir);
+            String linea = entrada.ReadLine();
+            while(linea != null)
+            {
+                String[] trozos = linea.Split(';');
+                Alumno alumno = new Alumno(int.Parse(trozos[0]), trozos[1], trozos[2],
+                    float.Parse(trozos[3]), float.Parse(trozos[4]), float.Parse(trozos[5]));
+                alumnos.Add(alumno);
+                linea = entrada.ReadLine();
+            }
+            entrada.Close();
+
         }
     }
 }

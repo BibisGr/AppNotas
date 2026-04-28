@@ -44,6 +44,11 @@
             label4 = new Label();
             label5 = new Label();
             label6 = new Label();
+            openFileDialog1 = new OpenFileDialog();
+            saveFileDialog1 = new SaveFileDialog();
+            save = new Button();
+            Open = new Button();
+            fileRutaTB = new Label();
             ((System.ComponentModel.ISupportInitialize)nota1NUD).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nota2NUD).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nota3NUD).BeginInit();
@@ -193,11 +198,47 @@
             label6.TabIndex = 15;
             label6.Text = "Nota Final";
             // 
+            // openFileDialog1
+            // 
+            openFileDialog1.FileName = "openFileDialog1";
+            // 
+            // save
+            // 
+            save.Location = new Point(725, 410);
+            save.Name = "save";
+            save.Size = new Size(165, 52);
+            save.TabIndex = 16;
+            save.Text = "Guardar Lista";
+            save.UseVisualStyleBackColor = true;
+            save.Click += save_Click;
+            // 
+            // Open
+            // 
+            Open.Location = new Point(910, 410);
+            Open.Name = "Open";
+            Open.Size = new Size(165, 52);
+            Open.TabIndex = 17;
+            Open.Text = "Cargar Lista";
+            Open.UseVisualStyleBackColor = true;
+            Open.Click += Open_Click;
+            // 
+            // fileRutaTB
+            // 
+            fileRutaTB.AutoSize = true;
+            fileRutaTB.Location = new Point(581, 496);
+            fileRutaTB.Name = "fileRutaTB";
+            fileRutaTB.Size = new Size(47, 25);
+            fileRutaTB.TabIndex = 18;
+            fileRutaTB.Text = "File: ";
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1228, 554);
+            Controls.Add(fileRutaTB);
+            Controls.Add(Open);
+            Controls.Add(save);
             Controls.Add(label6);
             Controls.Add(label5);
             Controls.Add(label4);
@@ -241,5 +282,10 @@
         private Label label4;
         private Label label5;
         private Label label6;
+        private OpenFileDialog openFileDialog1;
+        private SaveFileDialog saveFileDialog1;
+        private Button save;
+        private Button Open;
+        private Label fileRutaTB;
     }
 }
